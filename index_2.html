@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="author" content="uzboai">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ingliz 30">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>30 kunlik ingliz tili</title>
+<!-- © 2026 uzboai. Barcha huquqlar himoyalangan. Ruxsatsiz nusxalash va tarqatish taqiqlanadi. -->
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#1e2233;--muted:#7a8094;--pri:#4f46e5;--pri2:#6d64f0;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--line:#dfe3ee;--warn:#f59e0b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body{touch-action:manipulation}
+#app{height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+#view{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 12px}
+#tabs{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{flex:1;border:0;background:none;padding:9px 2px 7px;font-size:11px;color:var(--muted);font-weight:600;cursor:pointer}
+#tabs button span{display:block;font-size:22px;line-height:1.2}
+#tabs button.on{color:var(--pri)}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:18px 0 8px}
+p{margin:0}
+.muted{color:var(--muted);font-size:14px}
+.row{display:flex;gap:10px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.pill{background:var(--card);border-radius:99px;padding:7px 13px;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border:1px solid var(--line)}
+.big{font-size:44px;line-height:1}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800;background:var(--pri);color:#fff;cursor:pointer;box-shadow:0 4px 0 #3730a3}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #3730a3}
+.btn.ghost{background:var(--card);color:var(--pri);border:2px solid var(--pri);box-shadow:none}
+.btn.gray{background:#e8eaf3;color:#586075;box-shadow:none}
+.btn:disabled{opacity:.45;box-shadow:none}
+.bar{height:10px;background:#e6e8f2;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:99px;transition:width .3s}
+.week{display:flex;gap:6px;justify-content:space-between;margin-top:8px}
+.week div{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.week b{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;max-width:38px;margin:4px auto 0;border-radius:50%;background:#e8eaf3;font-size:16px}
+.week b.d{background:var(--okbg)}
+.week b.t{box-shadow:0 0 0 2px var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.cell{aspect-ratio:1;border-radius:14px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:14px;cursor:pointer;color:var(--muted)}
+.cell span{font-size:18px}
+.cell.done{background:var(--okbg);border-color:#86efac;color:var(--ok)}
+.cell.cur{background:#eef0ff;border-color:var(--pri);color:var(--pri)}
+.cell.lock{opacity:.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{font-size:26px;display:block}
+.stat small{color:var(--muted)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.chart i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:var(--pri2);min-height:4px}
+.chart small{font-size:10px;color:var(--muted);margin-top:3px}
+.tip{display:flex;gap:12px;align-items:flex-start}
+.tip .e{font-size:26px}
+.tip b{display:block;margin-bottom:2px}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-family:ui-monospace,Consolas,monospace}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sw{width:50px;height:30px;border-radius:99px;background:#cfd3e3;position:relative;border:0;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on{background:var(--ok)}
+.sw.on::after{left:23px}
+
+/* sessiya */
+#ses{position:fixed;inset:0;background:var(--bg);z-index:20;display:none}
+#ses.on{display:block}
+#sbox{height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column}
+#shead{display:flex;align-items:center;gap:12px;padding:14px 16px 8px}
+#shead .x{border:0;background:none;font-size:24px;color:var(--muted);cursor:pointer;padding:0 4px}
+#shead .bar{flex:1}
+#shead .xp{font-weight:800;font-size:14px}
+#sbody{flex:1;overflow-y:auto;padding:8px 16px;-webkit-overflow-scrolling:touch}
+#sfoot{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+.q{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.prompt{font-size:30px;font-weight:800;margin:8px 0 18px}
+.prompt.sm{font-size:22px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:15px;font-size:18px;font-weight:700;text-align:left;cursor:pointer;color:var(--ink)}
+.opt:active{background:#eef0ff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.zone{min-height:68px;border-radius:14px;border:2px dashed var(--line);background:var(--card);padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin-bottom:16px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:18px;font-weight:700;cursor:pointer;color:var(--ink);min-height:46px}
+.chip.in{background:#eef0ff;border-color:var(--pri)}
+.hint{display:inline-block;border:0;background:#fff7e0;color:#92600a;border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:10px;cursor:pointer}
+.fb{border-radius:16px;padding:14px;margin-bottom:10px;font-weight:700}
+.fb.ok{background:var(--okbg);color:#14532d}
+.fb.no{background:var(--badbg);color:#7f1d1d}
+.fb small{display:block;font-weight:600;margin-top:4px;opacity:.85}
+.learn{text-align:center;padding-top:6px}
+.learn .en{font-size:44px;font-weight:800;margin:10px 0 2px}
+.learn .uz{font-size:24px;color:var(--pri);font-weight:700;margin-bottom:16px}
+.learn .ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left}
+.learn .ex b{font-size:19px;display:block;margin-bottom:4px}
+.spk{border:0;background:#eef0ff;border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer}
+.res{text-align:center;padding-top:20px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1e2233;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:86%;text-align:center}
+
+/* tanishtiruv */
+#intro{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#intro.on{display:block}
+#ibox{max-width:560px;margin:0 auto;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+.hero{background:linear-gradient(160deg,#4f46e5,#7c6cf5 60%,#a78bfa);color:#fff;padding:44px 22px 34px;border-radius:0 0 30px 30px;text-align:center}
+.hero .logo{font-size:56px;line-height:1}
+.hero h1{font-size:28px;margin:14px 0 8px;line-height:1.2}
+.hero p{opacity:.92;font-size:16px;line-height:1.45}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;margin-top:16px}
+.isec{padding:0 18px}
+.feat{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.feat .e{font-size:30px}
+.feat b{display:block;margin-bottom:2px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.steps3 div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;font-size:13px;font-weight:700}
+.steps3 span{display:block;font-size:28px;margin-bottom:4px}
+.after{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin-top:10px}
+.after div{padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.after div:last-child{border:0}
+.copy{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:18px 8px 6px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="view"></div>
+  <nav id="tabs">
+    <button data-t="today" class="on"><span>🏠</span>Bugun</button>
+    <button data-t="plan"><span>📅</span>Reja</button>
+    <button data-t="stats"><span>📊</span>Natija</button>
+    <button data-t="tips"><span>💡</span>Strategiya</button>
+  </nav>
+</div>
+<div id="intro"><div id="ibox"></div></div>
+<div id="ses"><div id="sbox"><div id="shead"></div><div id="sbody"></div><div id="sfoot"></div></div></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===== KONTENT: [inglizcha, o'zbekcha, gap, gap tarjimasi] ===== */
+var DAYS=[
+{t:"Olmoshlar va «bo'lmoq»",e:"👋",w:[
+["I","men","I am a student.","Men talabaman."],
+["you","sen / siz","You are my friend.","Sen mening do'stimsan."],
+["he","u (erkak)","He is a teacher.","U o'qituvchi."],
+["she","u (ayol)","She is happy.","U xursand."],
+["we","biz","We are good friends.","Biz yaxshi do'stlarmiz."],
+["they","ular","They are students.","Ular talabalar."],
+["am","bo'lmoq (men)","I am happy.","Men xursandman."],
+["is","bo'lmoq (u, bu)","My name is Ali.","Mening ismim Ali."],
+["are","bo'lmoq (biz, ular)","We are friends.","Biz do'stlarmiz."],
+["name","ism","What is your name?","Ismingiz nima?"],
+["student","talaba","He is a good student.","U yaxshi talaba."],
+["teacher","o'qituvchi","My teacher is happy.","Mening o'qituvchim xursand."],
+["friend","do'st","She is my friend.","U mening do'stim."],
+["happy","xursand","They are happy.","Ular xursand."],
+["good","yaxshi","I am good.","Men yaxshiman."]]},
+{t:"Uy-ro'zg'or narsalari",e:"🏠",w:[
+["this","bu","This is my book.","Bu mening kitobim."],
+["that","anavi","That is a car.","Anavi mashina."],
+["it","u (narsa)","It is a phone.","Bu telefon."],
+["book","kitob","The book is on the table.","Kitob stol ustida."],
+["pen","ruchka","I have a pen.","Menda ruchka bor."],
+["bag","sumka","My bag is here.","Mening sumkam shu yerda."],
+["phone","telefon","Where is my phone?","Mening telefonim qayerda?"],
+["table","stol","The pen is on the table.","Ruchka stol ustida."],
+["chair","stul","This chair is good.","Bu stul yaxshi."],
+["door","eshik","The door is open.","Eshik ochiq."],
+["window","deraza","Open the window, please.","Iltimos, derazani oching."],
+["house","uy (bino)","This is my house.","Bu mening uyim."],
+["car","mashina","That is his car.","Anavi uning mashinasi."],
+["water","suv","I want water.","Men suv xohlayman."],
+["key","kalit","Where is my key?","Mening kalitim qayerda?"]]},
+{t:"Oila",e:"👨‍👩‍👧",w:[
+["mother","ona","My mother is at home.","Onam uyda."],
+["father","ota","My father is a doctor.","Otam shifokor."],
+["brother","aka / uka","I have a brother.","Mening akam (ukam) bor."],
+["sister","opa / singil","She is my sister.","U mening opam (singlim)."],
+["family","oila","I love my family.","Men oilamni sevaman."],
+["man","erkak","The man is here.","Erkak shu yerda."],
+["woman","ayol","The woman is a teacher.","Ayol o'qituvchi."],
+["child","bola","The child is happy.","Bola xursand."],
+["boy","o'g'il bola","The boy is in the house.","O'g'il bola uyda."],
+["girl","qiz bola","The girl has a book.","Qiz bolada kitob bor."],
+["son","farzand (o'g'il)","He is my son.","U mening o'g'lim."],
+["daughter","farzand (qiz)","She is my daughter.","U mening qizim."],
+["wife","xotin","His wife is a teacher.","Uning xotini o'qituvchi."],
+["husband","er","Her husband is at work.","Uning eri ishda."],
+["people","odamlar","People are happy.","Odamlar xursand."]]},
+{t:"Birinchi fe'llar",e:"🏃",w:[
+["go","bormoq","I go to school.","Men maktabga boraman."],
+["come","kelmoq","Come here, please.","Iltimos, bu yerga keling."],
+["eat","yemoq","We eat bread.","Biz non yeymiz."],
+["drink","ichmoq","I drink tea.","Men choy ichaman."],
+["read","o'qimoq","They read books.","Ular kitob o'qiydi."],
+["write","yozmoq","I write a letter.","Men xat yozaman."],
+["speak","gapirmoq","We speak English.","Biz ingliz tilida gapiramiz."],
+["listen","tinglamoq","Listen to me.","Meni tinglang."],
+["see","ko'rmoq","I see a car.","Men mashinani ko'raman."],
+["like","yoqtirmoq","I like tea.","Menga choy yoqadi."],
+["want","xohlamoq","They want a house.","Ular uy xohlaydi."],
+["have","bor (egalik)","We have a car.","Bizda mashina bor."],
+["live","yashamoq","We live in a house.","Biz uyda yashaymiz."],
+["work","ishlamoq","They work at school.","Ular maktabda ishlaydi."],
+["learn","o'rganmoq","I learn English.","Men ingliz tilini o'rganaman."]]},
+{t:"Ovqat va ichimlik",e:"🍎",w:[
+["bread","non","I like bread and tea.","Menga non va choy yoqadi."],
+["tea","choy","Tea with sugar, please.","Iltimos, shakarli choy."],
+["milk","sut","Children drink milk.","Bolalar sut ichadi."],
+["rice","guruch","We eat rice.","Biz guruch yeymiz."],
+["meat","go'sht","We have meat and rice.","Bizda go'sht va guruch bor."],
+["apple","olma","I want an apple.","Men olma xohlayman."],
+["egg","tuxum","I eat an egg.","Men tuxum yeyman."],
+["soup","sho'rva","The soup is good.","Sho'rva yaxshi."],
+["salad","salat","We have a salad.","Bizda salat bor."],
+["fruit","meva","I like fruit.","Menga meva yoqadi."],
+["sugar","shakar","I want sugar.","Men shakar xohlayman."],
+["salt","tuz","Salt and water, please.","Iltimos, tuz va suv."],
+["food","ovqat","This food is good.","Bu ovqat yaxshi."],
+["breakfast","nonushta","We have breakfast at home.","Biz uyda nonushta qilamiz."],
+["dinner","kechki ovqat","Dinner is ready.","Kechki ovqat tayyor."]]},
+{t:"Joylar",e:"🏙️",w:[
+["home","xonadon / uy-joy","I am at home.","Men uydaman."],
+["school","maktab","The school is here.","Maktab shu yerda."],
+["shop","do'kon","I go to the shop.","Men do'konga boraman."],
+["city","shahar","This city is good.","Bu shahar yaxshi."],
+["street","ko'cha","My house is on this street.","Mening uyim shu ko'chada."],
+["market","bozor","We go to the market.","Biz bozorga boramiz."],
+["hospital","kasalxona","My mother is in the hospital.","Onam kasalxonada."],
+["park","park","The children are in the park.","Bolalar parkda."],
+["room","xona","This is my room.","Bu mening xonam."],
+["kitchen","oshxona","She is in the kitchen.","U oshxonada."],
+["village","qishloq","We live in a village.","Biz qishloqda yashaymiz."],
+["country","mamlakat / yurt","I love my country.","Men yurtimni sevaman."],
+["bank","bank","The bank is in the city.","Bank shaharda."],
+["road","yo'l","The road is good.","Yo'l yaxshi."],
+["place","joy","This is a good place.","Bu yaxshi joy."]]},
+{t:"Vaqt va kunlar",e:"⏰",w:[
+["day","kun","It is a good day.","Bu yaxshi kun."],
+["night","tun","Good night!","Xayrli tun!"],
+["morning","tong / ertalab","Good morning!","Xayrli tong!"],
+["evening","kechqurun","Good evening!","Xayrli kech!"],
+["today","bugun","Today I am at home.","Bugun men uydaman."],
+["tomorrow","ertaga","Tomorrow I go to school.","Ertaga men maktabga boraman."],
+["yesterday","kecha","Yesterday was a good day.","Kecha yaxshi kun edi."],
+["week","hafta","This week I work at home.","Shu hafta men uyda ishlayman."],
+["month","oy","This month is good.","Shu oy yaxshi."],
+["year","yil","This year I learn English.","Bu yil men ingliz tilini o'rganaman."],
+["time","vaqt","It is time to go.","Ketish vaqti bo'ldi."],
+["hour","soat","I work one hour.","Men bir soat ishlayman."],
+["minute","daqiqa","Wait a minute, please.","Iltimos, bir daqiqa kuting."],
+["now","hozir","I am at school now.","Men hozir maktabdaman."],
+["late","kech qolgan","I am late.","Men kechikdim."]]}
+];
+var TOTAL_DAYS=30, INT=[1,1,3,7,14], LS="ingliz30_v1";
+
+/* ===== yordamchilar ===== */
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function pad(n){return n<10?"0"+n:""+n;}
+function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function addDays(iso,n){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function diff(a,b){var pa=a.split("-"),pb=b.split("-");return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2])-new Date(+pa[0],+pa[1]-1,+pa[2]))/864e5);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function W(id){var p=id.split("-"),d=+p[0],i=+p[1],w=DAYS[d-1].w[i];return {id:id,day:d,en:w[0],uz:w[1],se:w[2],su:w[3]};}
+function dayIds(d){return DAYS[d-1].w.map(function(_,i){return d+"-"+i;});}
+function tokens(s){return s.replace(/[.,!?]/g,"").split(/\s+/).filter(Boolean).map(function(t){return (t==="I"||t==="Ali")?t:t.toLowerCase();});}
+function endP(s){var m=s.match(/[.!?]$/);return m?m[0]:"";}
+function ukey(uz){return uz.split(/[ ,(\/]/)[0].toLowerCase();}
+function speak(t){try{if("speechSynthesis" in window){var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
+var toastT=null;
+function toast(m){var o=document.querySelector(".toast");if(o)o.remove();var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(function(){d.remove();},2300);}
+
+/* ===== saqlash ===== */
+function fresh(){return {v:1,words:{},done:{},log:[],xp:0,streak:0,last:"",limit:true};}
+var mem=null;
+function load(){try{var s=localStorage.getItem(LS);if(s){var o=JSON.parse(s);if(o&&o.v===1)return o;}}catch(e){}return mem||fresh();}
+var P=load();
+function save(){mem=P;try{localStorage.setItem(LS,JSON.stringify(P));}catch(e){}}
+
+/* ===== reja mantiqi ===== */
+function doneCount(){return Object.keys(P.done).length;}
+function nextDay(){for(var d=1;d<=DAYS.length;d++){if(!P.done[d])return d;}return null;}
+function doneToday(){for(var k in P.done){if(P.done[k].date===today())return true;}return false;}
+function canStartNew(){return !P.limit||!doneToday();}
+function dueIds(exclude){
+  var t=today(),ex={};(exclude||[]).forEach(function(i){ex[i]=1;});
+  var a=[];for(var id in P.words){if(!ex[id]&&P.words[id].due<=t)a.push(id);}
+  a.sort(function(x,y){return P.words[x].box-P.words[y].box;});
+  return a.slice(0,10);
+}
+function learnedCount(){var n=0;for(var id in P.words){if(P.words[id].box>=2)n++;}return n;}
+
+/* ===== ko'rinishlar ===== */
+var tab="today";
+function setTab(t){tab=t;var bs=document.querySelectorAll("#tabs button");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-t")===t);render();$("#view").scrollTop=0;}
+function render(){({today:vToday,plan:vPlan,stats:vStats,tips:vTips})[tab]();}
+
+function weekStrip(){
+  var t=today(),d=new Date(),dow=(d.getDay()+6)%7,names=["Du","Se","Ch","Pa","Ju","Sh","Ya"],h="";
+  var dates={};P.log.forEach(function(l){dates[l.date]=1;});
+  for(var i=0;i<7;i++){var iso=addDays(t,i-dow);h+='<div>'+names[i]+'<b class="'+(dates[iso]?"d ":"")+(iso===t?"t":"")+'">'+(dates[iso]?"✅":"")+'</b></div>';}
+  return '<div class="week">'+h+'</div>';
+}
+function vToday(){
+  var nd=nextDay(),due=dueIds([]).length,h="";
+  h+='<h1>Salom! 👋</h1><p class="muted">Bugun ham bir qadam oldinga.</p>';
+  h+='<div class="chips"><span class="pill">🔥 '+P.streak+' kun</span><span class="pill">⭐ '+P.xp+' XP</span><span class="pill">📚 '+learnedCount()+' so\'z</span></div>';
+  h+='<div class="card"><b>Bu hafta</b>'+weekStrip()+'</div>';
+  if(nd===null){
+    h+='<div class="card"><div class="big">🎉</div><h2>7 kunlik kontent tugadi!</h2><p class="muted">Yangi kunlar tez orada qo\'shiladi. Hozircha eski so\'zlarni takrorlab turing.</p></div>';
+  }else if(!canStartNew()){
+    h+='<div class="card"><div class="big">✅</div><h2>Bugungi reja bajarildi!</h2><p class="muted">Ertaga: <b>Kun '+nd+' — '+esc(DAYS[nd-1].t)+'</b>. Ertaga ham davom eting, ketma-ketlik uzilmasin 🔥</p></div>';
+  }else{
+    h+='<div class="card"><div class="row"><div class="big">'+DAYS[nd-1].e+'</div><div><h2 style="margin:0">Kun '+nd+' / '+TOTAL_DAYS+'</h2><p class="muted">'+esc(DAYS[nd-1].t)+' · 15 yangi so\'z</p></div></div>';
+    h+='<div class="bar" style="margin:14px 0"><i style="width:'+Math.round(doneCount()/TOTAL_DAYS*100)+'%"></i></div>';
+    h+='<button class="btn" id="go">Bugungi mashqni boshlash 🚀</button></div>';
+  }
+  if(due>0){h+='<div class="card"><b>🔁 Takrorlash kerak: '+due+' ta so\'z</b><p class="muted" style="margin:4px 0 12px">Xato qilingan va vaqti kelgan so\'zlar.</p><button class="btn ghost" id="rv">Takrorlashni boshlash</button></div>';}
+  $("#view").innerHTML=h;
+  var g=$("#go");if(g)g.onclick=function(){startSession("new",nd);};
+  var r=$("#rv");if(r)r.onclick=function(){startSession("review",0);};
+}
+function vPlan(){
+  var nd=nextDay(),h='<h1>📅 30 kunlik reja</h1><p class="muted">'+doneCount()+' / '+TOTAL_DAYS+' kun bajarildi. Maqsad: kamida 21 kun (70%).</p>';
+  h+='<div class="bar" style="margin:12px 0"><i style="width:'+Math.round(doneCount()/TOTAL_DAYS*100)+'%"></i></div><div class="grid">';
+  for(var d=1;d<=TOTAL_DAYS;d++){
+    var cls="cell",ic=String(d),sub="";
+    if(P.done[d]){cls+=" done";ic="✅";sub=d;}
+    else if(d===nd){cls+=" cur";ic="🔥";sub=d;}
+    else if(d<=DAYS.length){ic="⏳";sub=d;}
+    else{cls+=" lock";ic="🔒";sub=d;}
+    h+='<div class="'+cls+'" data-d="'+d+'"><span>'+ic+'</span>'+sub+'</div>';
+  }
+  h+='</div><div class="card"><p class="muted">🔒 7-kundan keyingi kunlar tez orada qo\'shiladi. Hozir 7 kunlik boshlang\'ich dastur tayyor.</p></div>';
+  $("#view").innerHTML=h;
+  var cs=document.querySelectorAll(".cell");
+  for(var i=0;i<cs.length;i++)(function(c){c.onclick=function(){
+    var d=+c.getAttribute("data-d");
+    if(P.done[d])toast("Kun "+d+": aniqlik "+P.done[d].acc+"% · ⭐ "+P.done[d].xp+" XP");
+    else if(d===nd){if(canStartNew())startSession("new",d);else toast("Bugungi reja bajarilgan. Ertaga davom eting 💪");}
+    else if(d>DAYS.length)toast("Bu kun tez orada qo'shiladi 🔒");
+    else toast("Avval oldingi kunni bajaring ⏳");
+  };})(cs[i]);
+}
+function vStats(){
+  var n=P.log.length,avg=0;P.log.forEach(function(l){avg+=l.acc;});avg=n?Math.round(avg/n):0;
+  var trend="📊";
+  if(n>=2){var last=P.log[n-1].acc,pa=0;for(var i=0;i<n-1;i++)pa+=P.log[i].acc;pa/=(n-1);trend=last>pa+3?"📈":last<pa-3?"📉":"📊";}
+  var h='<h1>'+trend+' Natijalar</h1><p class="muted">Rivojlanishingizni kuzating.</p><div class="stats" style="margin-top:12px">';
+  h+='<div class="stat"><b>🔥 '+P.streak+'</b><small>ketma-ket kun</small></div>';
+  h+='<div class="stat"><b>⭐ '+P.xp+'</b><small>jami XP</small></div>';
+  h+='<div class="stat"><b>📚 '+learnedCount()+'</b><small>mustahkam so\'z</small></div>';
+  h+='<div class="stat"><b>🎯 '+avg+'%</b><small>o\'rtacha aniqlik</small></div></div>';
+  h+='<div class="card"><b>'+trend+' Oxirgi mashqlar aniqligi</b>';
+  if(!n){h+='<p class="muted" style="margin-top:8px">Hali mashq yo\'q. Birinchi mashqdan keyin grafik shu yerda chiqadi.</p>';}
+  else{var L=P.log.slice(-12);h+='<div class="chart">';L.forEach(function(l){h+='<div><small>'+l.acc+'</small><i style="height:'+Math.max(4,l.acc*0.95)+'px;background:'+(l.acc>=80?"#16a34a":l.acc>=60?"#f59e0b":"#ef4444")+'"></i><small>'+(l.day?"K"+l.day:"🔁")+'</small></div>';});h+='</div>';}
+  h+='</div>';
+  h+='<div class="card"><b>🧭 Reja bajarilishi</b><div class="bar" style="margin:10px 0"><i style="width:'+Math.round(doneCount()/TOTAL_DAYS*100)+'%"></i></div><p class="muted">'+doneCount()+' / '+TOTAL_DAYS+' kun ('+Math.round(doneCount()/TOTAL_DAYS*100)+'%). 70% maqsad: 21 kun.</p></div>';
+  $("#view").innerHTML=h;
+}
+function vTips(){
+  var tips=[["🎯","Maqsad","30 kunda 300 dan ortiq so'z va oddiy gaplar tuza olish. 30 kundan kamida 21 tasini bajaring (70%)."],
+  ["🧠","Takrorlash tizimi","Xato qilgan so'zlar tezroq qaytadi, to'g'rilari esa kechroq. Takrorlash eng muhim qism."],
+  ["⏰","Bir vaqtda mashq qiling","Har kuni bir xil vaqtda (masalan, kechki ovqatdan keyin) 15-20 daqiqa. Odat shunday shakllanadi."],
+  ["🗣️","Ovoz chiqarib ayting","To'g'ri gapni 🔊 bilan eshitib, o'zingiz ham takrorlang. Talaffuz va xotira birga o'sadi."],
+  ["💪","Xato qilish normal","Xato qilingan so'z eng yaxshi o'rganiladi. Aniqlik pastligidan xafa bo'lmang."],
+  ["📈","Haftada bir natijani ko'ring","📊 bo'limida grafik o'sayotganini ko'rsangiz, motivatsiya oshadi."]],h='<h1>💡 Strategiya</h1><p class="muted">Rejani oxirigacha olib borish uchun maslahatlar.</p>';
+  tips.forEach(function(t){h+='<div class="card tip"><div class="e">'+t[0]+'</div><div><b>'+t[1]+'</b><span class="muted">'+t[2]+'</span></div></div>';});
+  h+='<h2>⚙️ Sozlamalar</h2><div class="card"><div class="toggle"><div><b>Kuniga bitta yangi kun</b><br><span class="muted">O\'chirsangiz, bir kunda bir nechta kunni bajarish mumkin.</span></div><button class="sw'+(P.limit?" on":"")+'" id="lim" aria-label="Kuniga bitta yangi kun"></button></div></div>';
+  h+='<div class="card"><b>💾 Zaxira nusxa</b><p class="muted" style="margin:4px 0 8px">Natijangiz shu telefonda saqlanadi. Boshqa telefonga o\'tkazish uchun nusxa oling.</p><textarea id="bk"></textarea><div class="row" style="margin-top:8px"><button class="btn gray" id="ex">Nusxa olish</button><button class="btn gray" id="im">Tiklash</button></div></div>';
+  h+='<div class="card"><button class="btn gray" id="ab">ℹ️ Ilova haqida</button></div>';
+  h+='<div class="card"><button class="btn gray" id="rs">Hammasini tozalash</button></div>';
+  h+='<p class="copy">© 2026 uzboai. Barcha huquqlar himoyalangan.</p>';
+  $("#view").innerHTML=h;
+  $("#lim").onclick=function(){P.limit=!P.limit;save();vTips();};
+  $("#ex").onclick=function(){$("#bk").value=JSON.stringify(P);$("#bk").select();toast("Matnni nusxalab, saqlab qo'ying");};
+  $("#im").onclick=function(){try{var o=JSON.parse($("#bk").value);if(!o||o.v!==1||typeof o.words!=="object")throw 0;P=o;save();toast("Tiklandi ✅");render();}catch(e){toast("Matn noto'g'ri");}};
+  $("#ab").onclick=function(){showIntro(false);};
+  $("#rs").onclick=function(){if(confirm("Hamma natija o'chadi. Davom etasizmi?")){P=fresh();save();setTab("today");}};
+}
+
+/* ===== sessiya ===== */
+var S=null;
+function typeForBox(id){
+  var b=(P.words[id]||{box:0}).box,w=W(id),t=b<=1?"mc2":b===2?"fill":b===3?"sc":"sch";
+  if((t==="sc"||t==="sch")&&tokens(w.se).length<3)t="fill";
+  return t;
+}
+function startSession(kind,day){
+  var items=[],learn=[],newIds=[];
+  if(kind==="new"){newIds=dayIds(day);learn=newIds.slice();}
+  var rv=dueIds(newIds);
+  if(kind==="review"&&!rv.length){toast("Takrorlash uchun so'z yo'q");return;}
+  shuffle(rv).forEach(function(id){items.push({id:id,type:typeForBox(id),nw:false});});
+  shuffle(newIds).forEach(function(id){items.push({id:id,type:"mc1",nw:true});});
+  shuffle(newIds).forEach(function(id){items.push({id:id,type:tokens(W(id).se).length>=3?"sc":"fill",nw:true});});
+  S={kind:kind,day:day,items:items,learn:learn,li:0,idx:0,first:0,total:items.length,xp:0,wrong:{},retry:{},newIds:newIds,locked:false,hint:false};
+  $("#ses").classList.add("on");
+  if(learn.length)renderLearn();else renderQ();
+}
+function closeSes(){$("#ses").classList.remove("on");S=null;try{speechSynthesis.cancel();}catch(e){}render();}
+function head(){
+  var pr=S.items.length?Math.round(S.idx/S.items.length*100):0;
+  $("#shead").innerHTML='<button class="x" id="cx" aria-label="Yopish">✕</button><div class="bar"><i style="width:'+pr+'%"></i></div><div class="xp">⭐ '+S.xp+'</div>';
+  $("#cx").onclick=function(){if(confirm("Mashqni to'xtatasizmi? Bu mashqdagi natija saqlanmaydi."))closeSes();};
+}
+function renderLearn(){
+  var w=W(S.learn[S.li]);
+  $("#shead").innerHTML='<button class="x" id="cx" aria-label="Yopish">✕</button><div class="bar"><i style="width:'+Math.round(S.li/S.learn.length*100)+'%"></i></div><div class="xp">'+(S.li+1)+'/'+S.learn.length+'</div>';
+  $("#cx").onclick=function(){if(confirm("Mashqni to'xtatasizmi?"))closeSes();};
+  $("#sbody").innerHTML='<div class="learn"><p class="muted">🆕 Yangi so\'z</p><div class="en">'+esc(w.en)+'</div><div class="uz">'+esc(w.uz)+'</div><button class="spk" id="sp" aria-label="Eshitish">🔊</button><div class="ex" style="margin-top:18px"><b>'+esc(w.se)+'</b><span class="muted">'+esc(w.su)+'</span></div></div>';
+  var last=S.li===S.learn.length-1;
+  $("#sfoot").innerHTML='<div class="row">'+(S.li>0?'<button class="btn gray" id="pv" style="flex:1">←</button>':'')+'<button class="btn" id="nx" style="flex:3">'+(last?"Mashqni boshlash 🚀":"Keyingi →")+'</button></div>';
+  $("#sp").onclick=function(){speak(w.en);};
+  $("#nx").onclick=function(){if(last)renderQ();else{S.li++;renderLearn();}};
+  var pv=$("#pv");if(pv)pv.onclick=function(){S.li--;renderLearn();};
+  speak(w.en);
+}
+function pool(day){
+  var maxD=day;for(var k in P.done)maxD=Math.max(maxD,+k);maxD=Math.min(maxD,DAYS.length);
+  var a=[];for(var d=1;d<=maxD;d++)a=a.concat(dayIds(d));return a;
+}
+function distract(w,n,field){
+  var pl=shuffle(pool(w.day)),out=[],keys={};keys[ukey(w.uz)]=1;keys[w.en.toLowerCase()]=1;
+  for(var i=0;i<pl.length&&out.length<n;i++){var o=W(pl[i]);if(o.id===w.id)continue;var k=ukey(o.uz);if(keys[k]||keys[o.en.toLowerCase()])continue;keys[k]=1;keys[o.en.toLowerCase()]=1;out.push(o);}
+  return out;
+}
+function renderQ(){
+  var it=S.items[S.idx],w=W(it.id);S.locked=false;S.hint=false;head();
+  $("#sfoot").innerHTML="";
+  if(it.type==="mc1"||it.type==="mc2")qMC(it,w);
+  else if(it.type==="fill")qFill(it,w);
+  else qSC(it,w);
+}
+function optsHTML(list,correctVal,labelFn){
+  return '<div class="opts">'+list.map(function(o,i){return '<button class="opt" data-i="'+i+'" data-ok="'+(o.__c?1:0)+'">'+esc(labelFn(o))+'</button>';}).join("")+'</div>';
+}
+function qMC(it,w){
+  var en2uz=it.type==="mc1",list=shuffle([w].concat(distract(w,3)));
+  list.forEach(function(o){o.__c=(o.id===w.id);});
+  $("#sbody").innerHTML='<div class="q">'+(it.nw?"🆕 ":"🔁 ")+(en2uz?"Bu so'z nima degani?":"Inglizchasi qaysi?")+'</div><div class="prompt">'+esc(en2uz?w.en:w.uz)+(en2uz?' <button class="spk" id="sp" style="width:40px;height:40px;font-size:18px">🔊</button>':'')+'</div>'+optsHTML(list,null,function(o){return en2uz?o.uz:o.en;});
+  var sp=$("#sp");if(sp)sp.onclick=function(){speak(w.en);};
+  bindOpts(it,w,function(){return w.en+" = "+w.uz;},w.en);
+}
+function qFill(it,w){
+  var words=w.se.split(" "),bi=-1;
+  for(var i=0;i<words.length;i++){if(words[i].replace(/[.,!?]/g,"").toLowerCase()===w.en.toLowerCase()){bi=i;break;}}
+  var shown=words.map(function(x,i){return i===bi?x.replace(/[A-Za-z']+/,"_____"):x;}).join(" ");
+  var list=shuffle([w].concat(distract(w,3)));list.forEach(function(o){o.__c=(o.id===w.id);});
+  $("#sbody").innerHTML='<div class="q">'+(it.nw?"🆕 ":"🔁 ")+'Bo\'sh joyni to\'ldiring</div><div class="prompt sm">'+esc(shown)+'</div><p class="muted" style="margin:-8px 0 16px">'+esc(w.su)+'</p>'+optsHTML(list,null,function(o){return o.en;});
+  bindOpts(it,w,function(){return w.se;},w.se);
+}
+function bindOpts(it,w,corrFn,say){
+  var bs=document.querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){
+    if(S.locked)return;var ok=b.getAttribute("data-ok")==="1";
+    b.classList.add(ok?"ok":"no");
+    if(!ok){for(var j=0;j<bs.length;j++)if(bs[j].getAttribute("data-ok")==="1")bs[j].classList.add("ok");}
+    answered(ok,corrFn(),say);
+  };})(bs[i]);
+}
+function qSC(it,w){
+  var tk=tokens(w.se),hidden=it.type==="sch",chips=[],i;
+  for(i=0;i<tk.length;i++)chips.push({t:tk[i],k:i});
+  var bank=shuffle(chips),tries=0;
+  while(tries++<6&&bank.map(function(c){return c.t;}).join(" ")===tk.join(" "))bank=shuffle(chips);
+  var ans=[],pu=endP(w.se);
+  function draw(){
+    var inAns={};ans.forEach(function(c){inAns[c.k]=1;});
+    var h='<div class="q">'+(it.nw?"🆕 ":"🔁 ")+'Gapni to\'g\'ri tartibga qo\'ying</div>';
+    if(hidden&&!S.hint)h+='<div class="prompt sm" style="font-size:18px">🙈 Tarjima yashirin</div><button class="hint" id="hn">💡 Ishora (−5 XP)</button>';
+    else h+='<div class="prompt sm">'+esc(w.su)+'</div>';
+    h+='<div class="zone" id="zn">'+ans.map(function(c){return '<button class="chip in" data-k="'+c.k+'">'+esc(c.t)+'</button>';}).join("")+(pu&&ans.length===tk.length?'<span style="align-self:center;font-weight:800">'+pu+'</span>':'')+'</div>';
+    h+='<div class="bank">'+bank.filter(function(c){return !inAns[c.k];}).map(function(c){return '<button class="chip" data-k="'+c.k+'">'+esc(c.t)+'</button>';}).join("")+'</div>';
+    $("#sbody").innerHTML=h;
+    if(!S.locked)$("#sfoot").innerHTML='<button class="btn" id="ck" '+(ans.length===tk.length?"":"disabled")+'>Tekshirish</button>';
+    var hn=$("#hn");if(hn)hn.onclick=function(){S.hint=true;draw();};
+    var cs=document.querySelectorAll(".chip");
+    for(var q=0;q<cs.length;q++)(function(c){c.onclick=function(){
+      if(S.locked)return;var k=+c.getAttribute("data-k");
+      if(c.classList.contains("in")){ans=ans.filter(function(x){return x.k!==k;});}
+      else{ans.push(chips[k]);}
+      draw();
+    };})(cs[q]);
+    var ck=$("#ck");if(ck)ck.onclick=function(){
+      if(S.locked||ans.length!==tk.length)return;
+      var ok=ans.map(function(c){return c.t;}).join(" ")===tk.join(" ");
+      answered(ok,w.se+"  —  "+w.su,w.se);
+    };
+  }
+  draw();
+}
+function answered(ok,corr,say){
+  if(S.locked)return;S.locked=true;
+  var it=S.items[S.idx],id=it.id,gain=0;
+  if(ok){
+    if(!it.re){S.first++;gain=S.hint?5:10;}else gain=5;
+    S.xp+=gain;
+  }else{
+    S.wrong[id]=true;var c=(S.retry[id]||0)+1;S.retry[id]=c;
+    if(c<=2)S.items.push({id:id,type:it.type,nw:it.nw,re:true});
+  }
+  $("#shead").querySelector(".xp").textContent="⭐ "+S.xp;
+  var f=$("#sfoot");
+  f.innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✅ To'g'ri! +"+gain+" XP":"❌ Xato")+'<small>'+(ok?esc(corr):"To'g'ri javob: "+esc(corr))+'</small></div><button class="btn" id="nx">Davom etish</button>';
+  $("#nx").onclick=nextQ;
+  speak(say);
+}
+function nextQ(){
+  S.idx++;
+  if(S.idx>=S.items.length)finish();else renderQ();
+}
+function finish(){
+  var t=today(),isNew={};S.newIds.forEach(function(i){isNew[i]=1;});
+  var seen={};S.items.forEach(function(it){seen[it.id]=1;});
+  for(var id in seen){
+    var rec=P.words[id],box;
+    if(isNew[id]&&!rec)box=S.wrong[id]?1:2;
+    else{var b=rec?rec.box:0;box=S.wrong[id]?0:Math.min(4,b+1);}
+    P.words[id]={box:box,due:addDays(t,INT[box])};
+  }
+  var acc=S.total?Math.round(S.first/S.total*100):0,bonus=0;
+  if(S.kind==="new"){bonus=50;S.xp+=bonus;P.done[S.day]={date:t,acc:acc,xp:S.xp};}
+  P.xp+=S.xp;P.log.push({date:t,acc:acc,day:S.kind==="new"?S.day:0});
+  if(P.last!==t){P.streak=(P.last&&diff(P.last,t)===1)?P.streak+1:1;P.last=t;}
+  save();
+  var em=acc>=80?"🏆":acc>=60?"👍":"💪",msg=acc>=80?"Ajoyib natija!":acc>=60?"Yaxshi! Takrorlash yordam beradi.":"Xato qilish normal. Takrorlash yordam beradi.";
+  $("#shead").innerHTML="";
+  $("#sbody").innerHTML='<div class="res"><div class="big">'+em+'</div><h1 style="margin-top:12px">'+(S.kind==="new"?"Kun "+S.day+" bajarildi!":"Takrorlash tugadi!")+'</h1><p class="muted">'+msg+'</p><div class="stats" style="margin-top:18px"><div class="stat"><b>🎯 '+acc+'%</b><small>aniqlik</small></div><div class="stat"><b>⭐ '+S.xp+'</b><small>XP'+(bonus?" (+"+bonus+" bonus)":"")+'</small></div><div class="stat"><b>🔥 '+P.streak+'</b><small>ketma-ket kun</small></div><div class="stat"><b>📚 '+learnedCount()+'</b><small>mustahkam so\'z</small></div></div></div>';
+  $("#sfoot").innerHTML='<button class="btn" id="fin">Yopish</button>';
+  $("#fin").onclick=closeSes;
+}
+
+
+/* ===== tanishtiruv sahifasi ===== */
+function showIntro(first){
+  var h='<div class="hero"><div class="logo">🗣️</div><h1>30 kunda ingliz tilida birinchi qadam</h1><p>Kuniga 15 so\'z va qiziqarli mashqlar. Yozish yo\'q, faqat bosing va gap tuzing.</p><span class="tag">Hozircha bepul · ro\'yxatdan o\'tish shart emas</span></div><div class="isec">';
+  h+='<h2>Nega bu usul ishlaydi?</h2>';
+  h+='<div class="feat"><div class="e">🧩</div><div><b>Gapni o\'zingiz tuzasiz</b><span class="muted">So\'zlarni tartibga qo\'yib, xato qilib, to\'g\'rilab o\'rganasiz. Faqat o\'qib chiqish emas.</span></div></div>';
+  h+='<div class="feat"><div class="e">🧠</div><div><b>Esdan chiqmaydigan takrorlash</b><span class="muted">Xato qilgan so\'zlar tezroq qaytadi, bilganlaringiz kechroq.</span></div></div>';
+  h+='<div class="feat"><div class="e">📊</div><div><b>Natijangiz ko\'rinib turadi</b><span class="muted">Kunlik reja, ketma-ket kunlar (🔥) va aniqlik grafigi sizni ruhlantiradi.</span></div></div>';
+  h+='<h2>Qanday ishlaydi?</h2><div class="steps3"><div><span>📖</span>15 yangi so\'z</div><div><span>🎮</span>O\'yin mashqlari</div><div><span>🔁</span>Takrorlash</div></div><p class="muted" style="margin-top:8px">Kuniga taxminan 15-20 daqiqa.</p>';
+  h+='<h2>30 kundan keyin nima qila olasiz?</h2><div class="after"><div>✅ 300 dan ortiq so\'zni taniysiz</div><div>✅ Oddiy gaplar tuza olasiz</div><div>✅ O\'zingiz haqingizda qisqa gapira olasiz</div></div>';
+  h+='<p class="muted" style="margin:10px 2px 18px">Bu boshlang\'ich daraja (A1). Natija sizning har kungi mashqingizga bog\'liq.</p>';
+  h+='<button class="btn" id="istart">'+(first?"Boshlash 🚀":"Yopish")+'</button><p class="copy">© 2026 uzboai. Barcha huquqlar himoyalangan.<br>Dastur va mashq matnlarini ruxsatsiz nusxalash va tarqatish taqiqlanadi.</p></div>';
+  $("#ibox").innerHTML=h;$("#intro").classList.add("on");$("#intro").scrollTop=0;
+  $("#istart").onclick=function(){P.intro=1;save();$("#intro").classList.remove("on");};
+}
+
+/* ===== ishga tushirish ===== */
+var tb=document.querySelectorAll("#tabs button");
+for(var i=0;i<tb.length;i++)(function(b){b.onclick=function(){setTab(b.getAttribute("data-t"));};})(tb[i]);
+window.__dbg={intro:showIntro,P:function(){return P;},S:function(){return S;},DAYS:DAYS,setP:function(o){P=o;}};
+render();
+if(!P.intro)showIntro(true);
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}});}
+</script>
+</body>
+</html>
